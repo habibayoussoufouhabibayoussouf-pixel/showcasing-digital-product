@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habiba Youssoufou — Digital Marketing Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root{
+      --cream: #fffaf0;     /* creamy white */
+      --gold:  #d4af37;     /* gold accent */
+      --silver:#c0c0c0;     /* silver/gray */
+      --ink:   #1f2937;
+      --muted: #6b7280;
+      --card:  #ffffff;
+      --glass: rgba(255,255,255,0.75);
+      --shadow: 0 10px 30px rgba(31,41,55,0.08);
+      --radius: 16px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,var(--cream), #fff);
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{width:min(1100px,94%);margin:0 auto;}
+
+    /* Header / nav */
+    header{
+      position:sticky;top:0;z-index:50;
+      background: linear-gradient(90deg, rgba(212,175,55,0.12), rgba(192,192,192,0.06));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+    .brand{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:.6rem}
+    .brand .logo-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 2px 6px rgba(212,175,55,0.4)}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:.5rem .6rem;border-radius:10px}
+    nav a:hover{color:var(--gold);background:rgba(212,175,55,0.06)}
+    .menu-btn{display:none;background:none;border:0;font-size:1.2rem}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:2rem;align-items:center;padding:3.2rem 0;
+    }
+    .hero-left .kicker{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem}
+    .hero-left h1{font-size:clamp(2rem,4vw,2.8rem);margin:.5rem 0 0.6rem;line-height:1.05}
+    .hero-left p{color:var(--muted);max-width:58ch}
+    .cta-row{display:flex;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border-radius:999px;border:2px solid var(--gold);background:linear-gradient(180deg,#fff6dc,var(--gold));font-weight:600;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent;border-color:var(--silver)}
+    .btn:active{transform:translateY(1px)}
+
+    /* Floating portrait */
+    .portrait-wrap{position:relative;display:flex;justify-content:center}
+    .portrait-card{
+      width:100%;max-width:360px;aspect-ratio:4/5;border-radius:26px;background:linear-gradient(180deg,var(--card),#fff);
+      box-shadow:var(--shadow);overflow:hidden;border:2px solid rgba(212,175,55,0.18);
+      display:flex;align-items:center;justify-content:center;position:relative;
+      transform-origin:center;
+      animation: float 6s ease-in-out infinite;
+    }
+    .portrait-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .portrait-blob{
+      position:absolute;left:-6%;right:-6%;top:-10%;bottom:-12%;
+      background: radial-gradient(circle at 30% 20%, rgba(212,175,55,0.16), transparent 20%),
+                  radial-gradient(circle at 70% 70%, rgba(192,192,192,0.12), transparent 20%);
+      filter: blur(22px);border-radius:34px;z-index:0;pointer-events:none;
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-14px)}
+    }
+
+    /* Sections */
+    section{padding:3rem 0;border-bottom:1px solid rgba(0,0,0,0.03)}
+    .section-title{font-size:1.4rem;margin:0 0 .6rem;font-weight:700}
+    .section-sub{color:var(--muted);margin:0 0 1.2rem}
+
+    /* About & Services */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:1.2rem;align-items:start}
+    .card{background:var(--card);padding:1.2rem;border-radius:16px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.04)}
+    .services-list{display:grid;gap:.6rem}
+    .service{display:flex;gap:.8rem;align-items:center;padding:.6rem;border-radius:12px;border:1px dashed rgba(192,192,192,0.3);background:linear-gradient(180deg,rgba(255,250,240,0.6),#fff)}
+    .service i{font-size:1.2rem;color:var(--gold)}
+
+    /* Stats row */
+    .stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+    .stat{flex:1 1 160px;padding:1rem;border-radius:12px;background:linear-gradient(180deg,#fff,var(--glass));border:1px solid rgba(0,0,0,0.04);text-align:center}
+    .stat .num{font-size:1.6rem;font-weight:700;color:var(--gold)}
+    .stat .label{color:var(--muted);font-weight:600;font-size:.92rem}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+    .project{border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,0.04);background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .project img{width:100%;height:160px;object-fit:cover;display:block}
+    .p-body{padding:1rem}
+    .tag{display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--silver);font-size:.78rem;color:#444}
+
+    /* Experience & Tools */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .tools-list{display:flex;flex-wrap:wrap;gap:.6rem}
+    .tool{padding:.45rem .7rem;border-radius:999px;border:1px solid var(--silver);background:#fff;font-weight:600}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:start}
+    form{display:grid;gap:.7rem}
+    .input, textarea{padding:.9rem 1rem;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font:inherit}
+    textarea{min-height:140px;resize:vertical}
+    .socials{display:flex;gap:.6rem;flex-wrap:wrap}
+    .social-link{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 0.9rem;border-radius:999px;border:1px solid var(--silver);text-decoration:none;color:var(--ink);background:#fff}
+    .social-link i{color:var(--gold)}
+
+    /* Footer */
+    footer{padding:1.2rem 0;text-align:center;color:var(--muted)}
+    footer .f-links a{margin:0 .4rem;color:var(--muted);text-decoration:none;font-weight:700}
+    footer .f-links a i{color:var(--gold);margin-right:.35rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .menu-btn{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo-dot" aria-hidden></div>
+        <div>
+          <div style="font-size:.95rem">Habiba <strong style="display:block">Portfolio</strong></div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-btn" aria-label="Open menu" onclick="alert('Use the nav links or edit the menu for mobile view')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container" id="home">
+    <section class="hero" aria-labelledby="introTitle">
+      <div class="hero-left">
+        <div class="kicker">🎯 Digital Marketer • Social Media Manager • Creative Designer</div>
+        <h1 id="introTitle">Hi, I'm Habiba Youssoufou<span aria-hidden>✨</span></h1>
+        <p>I help brands grow online with strategic social media takeovers, eye-catching visuals, and data-driven campaigns. 🚀</p>
+
+        <div class="cta-row">
+          <a class="btn" href="#contact"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+          <!-- Replace href with path to your CV file -->
+          <a class="btn ghost" href="assets/Habiba_Yusuf_CV.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+        </div>
+
+        <div style="margin-top:1.2rem;color:var(--muted);font-weight:600">
+          <span style="display:inline-block;margin-right:1rem">📍 Cameroon</span>
+          <span style="display:inline-block">📧 <a href="mailto:your-email@example.com" style="color:var(--muted);text-decoration:underline">habibayoussoufouhabibayoussouf@gmail.com</a></span>
+        </div>
+      </div>
+
+      <div class="portrait-wrap" aria-hidden>
+        <div class="portrait-blob" ></div>
+
+        <!-- Replace the src below with your image file path (jpg/png). The image will float. -->
+        <figure class="portrait-card" aria-label="Portrait — replace with your image">
+          <img src="picture/Screenshot_20250826-153340.png">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" class="section-title">About Me</h2>
+      <p class="section-sub">I am a digital marketing student passionate about what i do,creative learner exploring the world of digital design. I enjoy building simple yet meaningful projects, from social media content to websites, and i am committed to growing my skills step by step. My goal is to combine creativity with technology to design solutions that make a real imapact.</p>
+
+      <div class="about-grid">
+        <div class="card">
+          <p><strong>Hi! I’m Habiba.</strong> A digital marketing student and freelance creative who builds social media strategies, designs promotional assets, and runs social takeovers that grow engagement. I enjoy turning ideas into campaigns that get results. ✨</p>
+
+          <div style="margin-top:1rem" class="stats">
+            <div class="stat">
+              <div class="num" id="yearsExp">1</div>
+              <div class="label">Years Experience</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="projectsCompleted">1</div>
+              <div class="label">Projects Completed</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="happyClients">1</div>
+              <div class="label">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Quick Facts</h3>
+          <ul style="padding-left:1.05rem;margin:0">
+            <li>📚 Student of Digital Marketing</li>
+            <li>🏷️ Focus: Social Media Takeovers, Campaigns</li>
+            <li>🧾 CV: downloadable (replace link above)</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="servicesTitle">
+      <h2 id="servicesTitle" class="section-title">Services Offered</h2>
+      <p class="section-sub">Professional services I deliver — ideal for businesses.</p>
+
+      <div class="card services-list">
+        <div class="service"><i class="fa-solid fa-file-lines"></i> <div><strong>Professional Flyer Design</strong><div style="color:var(--muted);font-size:.95rem">Eye-catching flyers & posters for promos</div></div></div>
+        <div class="service"><i class="fa-solid fa-bullhorn"></i> <div><strong>Digital Campaign Strategy</strong><div style="color:var(--muted);font-size:.95rem">Campaign planning, calendar & KPI setup</div></div></div>
+        <div class="service"><i class="fa-solid fa-shapes"></i> <div><strong>Branding & Graphic Design</strong><div style="color:var(--muted);font-size:.95rem">Logos, color palettes, visual identity</div></div></div>
+        <div class="service"><i class="fa-solid fa-people-roof"></i> <div><strong>Social Media Management</strong><div style="color:var(--muted);font-size:.95rem">Posting, community replies, performance reports</div></div></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projectsTitle">
+      <h2 id="projectsTitle" class="section-title">Projects</h2>
+      <p class="section-sub">Highlighted work.</p>
+
+      <div class="projects-grid">
+        <!-- Marketing project (Siclaude) -->
+        <article class="project">
+          <img src="photoshop design images/file_00000000ec9061fd9b08361b7b7de374.png">
+          <div class="p-body">
+            <span class="tag">Marketing</span>
+            <h3 style="margin:.5rem 0 .4rem">Social Media Takeover — Siclaude Restaurant</h3>
+            <p style="color:var(--muted)">Planned a 7-day takeover to increase engagement and footfall. Tasks: content calendar, daily posts, community management, story promotions, and weekly performance report.</p>
+            <div style="margin-top:.6rem"><strong>Role:</strong> Strategy • Content • Reporting</div>
+          </div>
+        </article>
+
+        <!-- Design project (Flyers) -->
+        <article class="project">
+          <img src="photoshop design images/TTSET.GLOBAL Advertisement flyer.jpg" alt="Flyer designs (placeholder)">
+          <div class="p-body">
+            <span class="tag">Design</span>
+            <h3 style="margin:.5rem 0 .4rem">Flyer & Carousel Designs</h3>
+            <p style="color:var(--muted)">Set of promotional flyers and Instagram carousels created for weekly offers and product promos. Editable sources available (Canva/PSD).</p>
+            <div style="margin-top:.6rem"><strong>Tools:</strong> Photoshop • Illustrator</div>
+          </div>
+        </article>
+
+        <!-- Add more project cards -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Landing page concept (placeholder)">
+          <div class="p-body">
+            <span class="tag">Landing Page</span>
+            <h3 style="margin:.5rem 0 .4rem">Promo Landing Page Concept</h3>
+            <p style="color:var(--muted)">Simple, conversion-focused landing page concept with clear CTA and social proof for a seasonal promotion.</p>
+            <div style="margin-top:.6rem"><strong>Outcome:</strong> Design prototype</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / TOOLS -->
+    <section aria-labelledby="expTitle">
+      <h2 id="expTitle" class="section-title">Experience & Tools</h2>
+      <p class="section-sub">Quick look at experience, notable completed project, and tools mastered.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h4 style="margin-top:0">Experience</h4>
+          <p><strong id="yearsText">1 Years</strong></p>
+
+          <h4 style="margin:.8rem 0 .2rem">Featured Project Completed</h4>
+          <p><strong>Social Media Takeover — Siclaude Resto</strong><br>Complete takeover: planning → execution → reporting.</p>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin-top:0">Tools Mastered</h4>
+          <div class="tools-list" aria-label="Tools">
+            <span class="tool">Adobe Photoshop</span>
+            <span class="tool"> Adobe Premiere pro</span>
+            <span class="tool">Meta Business Suite</span>
+            <span class="tool">Google Analytics (basic)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle" class="section-title">Contact Me</h2>
+      <p class="section-sub">Send a message or reach me on socials.</p>
+
+      <div class="contact-grid">
+        <div class="card">
+          <form id="contactForm">
+            <input class="input" name="name" type="text" placeholder="Your name" required>
+            <input class="input" name="email" type="email" placeholder="Your email" required>
+            <input class="input" name="subject" type="text" placeholder="Subject" required>
+            <textarea name="message" class="input" placeholder="Your message" required></textarea>
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+              <button type="button" class="btn ghost" onclick="resetForm()" style="border-style:solid"><i class="fa-regular fa-rectangle-xmark"></i> Clear</button>
+            </div>
+            <p style="margin:.6rem 0 0;color:var(--muted);font-size:.95rem">Tip: form will open your email client. Replace the email in the JS below to your real address.</p>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin-top:0">Connect</h4>
+          <div class="socials" role="list">
+            <!-- Replace placeholders with your handles -->
+            <a class="social-link" href="https://instagram.com/your_username" target="_blank" rel="noopener" role="listitem"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a class="social-link" href="https://facebook.com/your.profile" target="_blank" rel="noopener" role="listitem"><i class="fa-brands fa-facebook"></i> Facebook</a>
+            <a class="social-link" href="https://wa.me/2376XXXXXXXX" target="_blank" rel="noopener" role="listitem"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            <a class="social-link" href="mailto:your-email@example.com" role="listitem"><i class="fa-solid fa-envelope"></i> Email</a>
+          </div>
+
+          <hr style="margin:1rem 0;border:none;border-top:1px solid rgba(0,0,0,0.04)">
+
+          <div style="color:var(--muted);font-size:.95rem">
+            <strong>Office hours:</strong><br>
+            Mon — Fri • 9:00 — 17:00
+            <div style="margin-top:.6rem"><strong>Location:</strong> Douala, Cameroon </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <!-- Footer contact (functional placeholders) -->
+          <span class="f-links"><a href="mailto:your-email@example.com"><i class="fa-solid fa-envelope"></i>habibayoussoufouhabibayoussouf@gmail.com</a></span>
+          <span class="f-links"><a href="https://wa.me/2376XXXXXXXX" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></span>
+          <span class="f-links"><a href="https://facebook.com/your.profile" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a></span>
+        </div>
+
+        <div style="color:var(--muted)">&copy; <span id="year"></span> Habiba Yusuf — Built with ❤️</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Small JS for form mailto + placeholders update -->
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Example placeholders (you can change these values in the HTML directly)
+    document.getElementById('yearsExp').textContent = '1';            // replace X
+    document.getElementById('projectsCompleted').textContent = '1';   // example default
+    document.getElementById('happyClients').textContent = '1';        // replace X
+    document.getElementById('yearsText').textContent = '1 Years';     // replace X
+
+    // Contact form -> opens user's email client with prefilled message
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = encodeURIComponent(fd.get('name') || '');
+      const email = encodeURIComponent(fd.get('email') || '');
+      const subject = encodeURIComponent(fd.get('subject') || 'Portfolio inquiry');
+      const message = encodeURIComponent(fd.get('message') || '');
+      // EDIT this target email to your real email address
+      const targetEmail = 'your-email@example.com';
+      const body = encodeURIComponent(
+        `Hello Habiba,%0D%0A%0D%0A` +
+        `My name is ${decodeURIComponent(name)} (${decodeURIComponent(email)}).%0D%0A%0D%0A` +
+        `${decodeURIComponent(message)}%0D%0A%0D%0ARegards,`
+      );
+      const mailto = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      window.location.href = mailto;
+    });
+
+    function resetForm(){ document.getElementById('contactForm').reset(); }
+  </script>
+</body>
+</html>

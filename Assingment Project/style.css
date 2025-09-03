@@ -1,0 +1,123 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    font-family:'poppins',sans-serif;
+    background-color:#f2f2f2;
+    color:#333;
+    line-height: 1.6;
+}
+header{
+    background-color: #0077cc;
+    color; white;
+    text-align: center;
+    padding: 40px 20px;
+}
+header h1{
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+section {
+    padding: 30px 20px;
+    background-color: white;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: #0077cc;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+.platform .icons{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.platforms i{
+    color:#0077cc;
+    transiton: transform 0.3s;
+}
+
+.platform i:hover{
+    transform: scale(1.2);
+    color: #444;
+}
+
+.cta a {
+    display: inline-block;
+.    background-color: #0077cc;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+}
+
+.contact{
+    padding: 30px 20px;
+    background-color: white;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.contact h2{
+    color: #0077cc;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form label {
+    font-weight: 600;
+}
+
+form input, form textarea{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+form button {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+form button: hover {
+    background-color: #005fa3;  
+}
